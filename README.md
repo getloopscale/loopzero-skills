@@ -25,16 +25,35 @@ A [Claude Code](https://code.claude.com) plugin that teaches your assistant the 
 
 ## Install
 
+```bash
+npx @getloopscale/loopzero-skill            # installs into ~/.claude/skills (all your projects)
+npx @getloopscale/loopzero-skill --project  # installs into ./.claude/skills (committable, this repo only)
+npx @getloopscale/loopzero-skill --force    # overwrite an existing copy
+```
+
+Then start writing SDK code — the skill loads automatically when you work with `@getloopscale/loopzero-sdk`, or invoke it directly with `/loopzero-sdk`.
+
+<details>
+<summary>Prefer the native Claude Code plugin flow?</summary>
+
 ```text
 /plugin marketplace add getloopscale/loopzero-skill
 /plugin install loopzero-sdk@getloopscale
 ```
 
-Then start writing SDK code — the skill loads automatically when you work with `@getloopscale/loopzero-sdk`, or invoke it directly with `/loopzero-sdk`. Run `/reload-plugins` if you installed it mid-session.
+Run `/reload-plugins` if you installed it mid-session. Same skill, distributed as a plugin instead of copied via npx.
 
-## Why a plugin (vs `npx loopzero-init-claude`)
+</details>
 
-`loopzero-init-claude` scaffolds SDK knowledge **into each project's** `.claude/`. This plugin installs the same expertise **once, globally**, so every project's Claude Code has it — nothing committed to your repo, one place to update.
+## `@getloopscale/loopzero-skill` vs `loopzero-init-claude`
+
+Both install via `npx`, but differ in scope:
+
+| | `npx @getloopscale/loopzero-skill` | `npx loopzero-init-claude` |
+| --- | --- | --- |
+| Installs | just the `loopzero-sdk` authoring skill | a full project scaffold (`AGENTS.md`, `CLAUDE.md`, skills, settings) |
+| Default target | `~/.claude/skills` (personal, all projects) | `./.claude` (this project, committable) |
+| Use when | you want SDK expertise everywhere, nothing in your repo | you want a per-project, committed setup |
 
 ## Staying accurate
 

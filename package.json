@@ -1,0 +1,36 @@
+{
+  "name": "@getloopscale/loopzero-skill",
+  "version": "0.1.0",
+  "description": "npx installer for the loopzero-sdk Claude Code skill — teaches Claude Code the @getloopscale/loopzero-sdk surface (Agent.create/prompt, Tool.create, streaming SDKMessage events, MCP, subagents, cron, memory, errors) so it writes correct SDK code. Verified against the shipped type declarations.",
+  "type": "module",
+  "bin": {
+    "loopzero-skill": "./bin/install.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/getloopscale/loopzero-skill#readme",
+  "bugs": "https://github.com/getloopscale/loopzero-skill/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getloopscale/loopzero-skill.git"
+  },
+  "keywords": [
+    "loopzero",
+    "loopzero-sdk",
+    "claude-code",
+    "claude-skill",
+    "ai-agents",
+    "typescript",
+    "agent-sdk",
+    "llm",
+    "skill"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

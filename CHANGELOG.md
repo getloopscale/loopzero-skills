@@ -5,4 +5,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ## [Unreleased]
 
 ### Added
-- Initial release. A Claude Code plugin shipping the `loopzero-sdk` authoring skill for `@getloopscale/loopzero-sdk`, authored against the shipped type declarations (Agent.create/prompt, Tool.create with Zod, streaming SDKMessage events, run.wait/cancel, MCP servers, subagents, cron, memory/context/skills, resource disposal, LoopZeroAgentError hierarchy, and anti-patterns). Installable via `/plugin marketplace add getloopscale/loopzero-skill` + `/plugin install loopzero-sdk@getloopscale`.
+- Initial release. The `loopzero-sdk` authoring skill for `@getloopscale/loopzero-sdk`, authored against the shipped type declarations (Agent.create/prompt, Tool.create with Zod, streaming SDKMessage events, run.wait/cancel, MCP servers, subagents, cron, memory/context/skills, resource disposal, LoopZeroAgentError hierarchy, and anti-patterns).
+- npx installer (`@getloopscale/loopzero-skill`): `npx @getloopscale/loopzero-skill` copies the skill into `~/.claude/skills` (personal, all projects); `--project` targets `./.claude/skills`; `--force` overwrites.
+- Also distributable as a native Claude Code plugin via the `loopzero` marketplace (`/plugin marketplace add getloopscale/loopzero-skill` + `/plugin install loopzero-sdk@getloopscale`).
