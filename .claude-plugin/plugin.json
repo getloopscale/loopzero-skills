@@ -1,0 +1,20 @@
+{
+  "name": "loopzero-sdk",
+  "version": "0.1.0",
+  "description": "Claude Code authoring skill for @getloopscale/loopzero-sdk — the TypeScript SDK for the LoopZero agent harness. Loads accurate, up-to-date knowledge of the SDK surface (Agent.create/prompt, Tool.create with Zod, streaming SDKMessage events, run.wait/cancel, MCP servers, subagents, cron, memory/context/skills, resource disposal, and the LoopZeroAgentError hierarchy) so your assistant writes correct SDK code without scaffolding a per-project .claude/ directory. Verified against the shipped type declarations.",
+  "author": { "name": "getloopscale", "email": "paulo@getloopscale.com" },
+  "homepage": "https://getloopscale.com",
+  "repository": "https://github.com/getloopscale/loopzero-skill",
+  "license": "Apache-2.0",
+  "keywords": [
+    "loopzero",
+    "loopzero-sdk",
+    "ai-agents",
+    "typescript",
+    "agent-sdk",
+    "llm",
+    "claude-code",
+    "skill",
+    "authoring"
+  ]
+}
