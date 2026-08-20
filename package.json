@@ -15,11 +15,11 @@
     "scripts"
   ],
   "license": "Apache-2.0",
-  "homepage": "https://github.com/getloopscale/loopzero-skill#readme",
-  "bugs": "https://github.com/getloopscale/loopzero-skill/issues",
+  "homepage": "https://github.com/getloopscale/loopzero-skills#readme",
+  "bugs": "https://github.com/getloopscale/loopzero-skills/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/getloopscale/loopzero-skill.git"
+    "url": "git+https://github.com/getloopscale/loopzero-skills.git"
   },
   "keywords": [
     "loopzero",
