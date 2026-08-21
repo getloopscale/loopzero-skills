@@ -9,19 +9,30 @@ The TypeScript SDK for the LoopZero agent harness. One API, two runtimes (local 
 
 Requires Node 22.12+. `npm install @getloopscale/loopzero-sdk`. Auth via `LOOPZERO_API_KEY` (or an explicit `apiKey` option).
 
-## Module references
+## Per-module skills
 
-Per-module snippets live in `references/` — load the one that matches the surface you are working on. This set covers every public `@getloopscale/loopzero-sdk` subpath.
+Thirty sibling skills cover the rest of the surface, one per module. Each carries a `paths:` glob, so
+the one matching what you are editing loads on its own and the others cost nothing — the whole reason
+they are separate skills rather than one long document.
 
-**Core** — [`agent-core`](references/agent-core.md) (create/prompt/send/resume, factory) · [`tools`](references/tools.md) (Tool.create, `@getloopscale/loopzero-sdk-tools`, hooks) · [`streaming`](references/streaming.md) (SDKMessage, deltas) · [`memory`](references/memory.md) · [`cron`](references/cron.md) · [`errors`](references/errors.md) · [`workflows`](references/workflows.md) · [`eval`](references/eval.md) · [`subscriptions`](references/subscriptions.md) · [`budget`](references/budget.md) · [`config`](references/config.md).
+**Core** — `loopzero-agent-core` (create/prompt/send/resume, factory) · `loopzero-tools` (Tool.create,
+`@getloopscale/loopzero-sdk-tools`, hooks) · `loopzero-streaming` (SDKMessage, deltas) · `loopzero-memory` ·
+`loopzero-cron` · `loopzero-errors` · `loopzero-workflows` · `loopzero-eval` · `loopzero-subscriptions` ·
+`loopzero-budget` · `loopzero-config`.
 
-**Models, runtime & delegation** — [`models`](references/models.md) · [`subagents`](references/subagents.md) (`/a2a` + tool-scope) · [`retry`](references/retry.md) · [`task-store`](references/task-store.md) · [`sandbox`](references/sandbox.md) · [`compaction`](references/compaction.md) · [`messages`](references/messages.md) (readers) · [`sanitize`](references/sanitize.md) · [`skills`](references/skills.md) · [`auth`](references/auth.md) (`/server/auth` + errors-envelope).
+**Models, runtime & delegation** — `loopzero-models` · `loopzero-subagents` (`/a2a` + tool-scope) ·
+`loopzero-retry` · `loopzero-task-store` · `loopzero-sandbox` · `loopzero-compaction` ·
+`loopzero-messages` (readers) · `loopzero-sanitize` · `loopzero-skills` · `loopzero-auth`
+(`/server/auth` + errors-envelope).
 
-**Utilities** — [`path-safety`](references/path-safety.md) · [`concurrency`](references/concurrency.md) · [`persistence`](references/persistence.md) · [`client`](references/client.md) · [`filesystem`](references/filesystem.md) · [`project`](references/project.md).
+**Utilities** — `loopzero-path-safety` · `loopzero-concurrency` · `loopzero-persistence` ·
+`loopzero-client` · `loopzero-filesystem` · `loopzero-project`.
 
-**Optional ecosystem packages** (separate installs) — [`di`](references/di.md) (`@getloopscale/loopzero-di`) · [`di-agent`](references/di-agent.md) (`@getloopscale/loopzero-di-agent` decorators) · [`gateways`](references/gateways.md) (`@getloopscale/loopzero-gateway-*`).
+**Optional ecosystem packages** (separate installs) — `loopzero-di` (`@getloopscale/loopzero-di`) ·
+`loopzero-di-agent` (decorators) · `loopzero-gateways` (`@getloopscale/loopzero-gateway-*`).
 
-These are generated from the `@getloopscale/loopzero-sdk` scaffold — one source of truth, drift-gated by the SDK's CI. Regenerate with `node scripts/sync-references.mjs`.
+They are authored here and gated against the installed `@getloopscale/loopzero-sdk` type declarations, so a skill
+cannot teach an API the package does not have.
 
 ## Import map (verified subpaths)
 
