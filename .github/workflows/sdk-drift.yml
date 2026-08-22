@@ -37,7 +37,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install against the latest published @getloopscale/loopzero-sdk
+      - name: Install against the latest published @getloopscale/loopzero-sdk # zizmor: ignore[adhoc-packages]
         id: install
         run: |
           set -euo pipefail
