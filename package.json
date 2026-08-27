@@ -44,9 +44,14 @@
     "prepublishOnly": "npm test"
   },
   "devDependencies": {
+    "@getloopscale/loopzero-di": "^0.2.0",
+    "@getloopscale/loopzero-di-agent": "^0.4.0",
+    "@getloopscale/loopzero-gateway-discord": "^0.1.5",
+    "@getloopscale/loopzero-gateway-slack": "^0.2.2",
+    "@getloopscale/loopzero-gateway-telegram": "^0.2.3",
     "@getloopscale/loopzero-sdk": "latest",
-    "typescript": "^5.9.3",
-    "@getloopscale/loopzero-sdk-tools": "^0.27.0"
+    "@getloopscale/loopzero-sdk-tools": "^0.27.0",
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": ">=22.12.0"
