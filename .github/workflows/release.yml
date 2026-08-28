@@ -146,7 +146,7 @@ jobs:
           npm install --silent "./$tarball"
           npx --no-install loopzero-skills --target=agents
           test -f .agents/skills/loopzero-sdk/SKILL.md
-          npx --no-install loopzero-skills --target=agents --check
+          npx --no-install loopzero-skills --check  # `--target=` is inert on --check (W-10)
 
       - name: Publish with provenance
         if: github.event_name == 'push' || inputs.dry_run == false
