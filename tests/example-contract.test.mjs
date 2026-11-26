@@ -361,7 +361,7 @@ test("a driver runtime that opens a lesson is reported", () => {
 test("a ranged `loopzero` dependency is reported — the framework package has no @getloopscale/loopzero- prefix", () => {
   const dir = makeExample((files) => {
     const pkg = JSON.parse(files["package.json"]);
-    pkg.dependencies = { loopzero: "^0.59.0" };
+    pkg.dependencies = { '@getloopscale/loopzero': "^0.59.0" };
     files["package.json"] = JSON.stringify(pkg);
   });
 
@@ -504,7 +504,7 @@ test("the layer vocabulary is closed", () => {
 test("a changesets snapshot pin is reported — it is a throwaway version, not a release", () => {
   const dir = makeExample((files) => {
     const pkg = JSON.parse(files["package.json"]);
-    pkg.dependencies = { loopzero: "0.64.1-pr479-20260831130000" };
+    pkg.dependencies = { '@getloopscale/loopzero': "0.64.1-pr479-20260831130000" };
     files["package.json"] = JSON.stringify(pkg);
   });
 

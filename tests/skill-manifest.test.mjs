@@ -115,14 +115,14 @@ test("rejects a skill that lists itself as its own neighbour", () => {
   assert.equal(error.field, "seeAlso");
 });
 
-test("accepts the framework package, which carries no scope", () => {
-  const manifest = parseManifest({ ...VALID, teaches: ["loopzero", "@getloopscale/loopzero-agents"] }, "p");
-  assert.deepEqual(manifest.teaches, ["loopzero", "@getloopscale/loopzero-agents"]);
+test("accepts the framework package, whose name has no suffix", () => {
+  const manifest = parseManifest({ ...VALID, teaches: ["@getloopscale/loopzero", "@getloopscale/loopzero-agents"] }, "p");
+  assert.deepEqual(manifest.teaches, ["@getloopscale/loopzero", "@getloopscale/loopzero-agents"]);
 });
 
 test("accepts a framework subpath", () => {
-  const manifest = parseManifest({ ...VALID, teaches: ["loopzero/server/define"] }, "p");
-  assert.deepEqual(manifest.teaches, ["loopzero/server/define"]);
+  const manifest = parseManifest({ ...VALID, teaches: ["@getloopscale/loopzero/server/define"] }, "p");
+  assert.deepEqual(manifest.teaches, ["@getloopscale/loopzero/server/define"]);
 });
 
 test("still rejects a package outside the ecosystem", () => {

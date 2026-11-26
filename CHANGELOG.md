@@ -63,6 +63,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Changed
 
+- The packages in this repository are published under the `@getloopscale` scope as `@getloopscale/loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
 - **BREAKING: an example's category is now the LAYER it teaches**, from a closed vocabulary of
   `sdk`, `framework`, `ui`, `tui`, `di`, `plugins`, `gateways` — one axis per path level, layer
   above and domain below. `skill` and the package name carry the layer with them
