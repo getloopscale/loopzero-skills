@@ -40,10 +40,10 @@ jobs:
         with:
           node-version-file: '.nvmrc'
       # The suite needs devDependencies now. `api-resolves.test.mjs` compiles every documented
-      # import against the PUBLISHED `@getloopscale/loopzero-sdk` in `node_modules`, so without an install it
-      # fails closed with "no installed @getloopscale package has built declarations" — the gate
+      # import against the PUBLISHED `loopzero-sdk` in `node_modules`, so without an install it
+      # fails closed with "no installed loopzero package has built declarations" — the gate
       # working, and how this step's old "no dependencies" comment stopped being true.
-      # `dependencies` stays empty, which is what keeps `npx @getloopscale/loopzero-skills` instant.
+      # `dependencies` stays empty, which is what keeps `npx loopzero-skills` instant.
       - name: Install devDependencies
         run: npm install --no-audit --no-fund
       - name: Run the suite

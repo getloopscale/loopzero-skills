@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 
 const MANIFEST = {
   skill: "loopzero-sdk-memory",
-  teaches: ["@getloopscale/loopzero-sdk/memory"],
+  teaches: ["loopzero-sdk/memory"],
   concept: "Memory that persists across agent runs",
   triggers: ["memory"],
   lessons: [
@@ -25,7 +25,7 @@ const PACKAGE = {
     typecheck: "tsc --noEmit",
     test: "node --import tsx --test tests/*.test.ts",
   },
-  dependencies: { "@getloopscale/loopzero-sdk": "4.61.0" },
+  dependencies: { "loopzero-sdk": "4.61.0" },
 };
 
 const lesson = (id, ...body) => ["// #region lesson:" + id, ...body, "// #endregion"].join("\n");

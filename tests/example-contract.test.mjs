@@ -19,28 +19,28 @@ test("a missing README is reported, because the repository promises each example
   assert.ok(rules(makeExample((files) => { files["README.md"] = null; })).includes("required-files"));
 });
 
-test("a ranged @getloopscale dependency is reported", () => {
+test("a ranged ecosystem dependency is reported", () => {
   const dir = makeExample((files) => {
     files["package.json"] = JSON.stringify({
       name: "loopzero-example-sdk-memory",
       private: true,
       type: "module",
       scripts: { start: "tsx src/cli.ts", typecheck: "tsc --noEmit" },
-      dependencies: { "@getloopscale/loopzero-sdk": "^4.61.0" },
+      dependencies: { "loopzero-sdk": "^4.61.0" },
     });
   });
 
   assert.ok(rules(dir).includes("exact-pin"));
 });
 
-test("a @getloopscale dependency resolved through a local path is reported", () => {
+test("an ecosystem dependency resolved through a local path is reported", () => {
   const dir = makeExample((files) => {
     files["package.json"] = JSON.stringify({
       name: "loopzero-example-sdk-memory",
       private: true,
       type: "module",
       scripts: { start: "tsx src/cli.ts", typecheck: "tsc --noEmit" },
-      dependencies: { "@getloopscale/loopzero-sdk": "file:../../../loopzero-sdk/packages/sdk" },
+      dependencies: { "loopzero-sdk": "file:../../../loopzero-sdk/packages/sdk" },
     });
   });
 
@@ -92,10 +92,10 @@ test("a directory outside the category vocabulary is reported", () => {
   assert.ok(rules(moved).includes("category"));
 });
 
-test("a @getloopscale devDependency with a range is reported too", () => {
+test("an ecosystem devDependency with a range is reported too", () => {
   const dir = makeExample((files) => {
     const pkg = JSON.parse(files["package.json"]);
-    pkg.devDependencies = { "@getloopscale/loopzero-sdk-tools": "^0.27.0" };
+    pkg.devDependencies = { "loopzero-sdk-tools": "^0.27.0" };
     files["package.json"] = JSON.stringify(pkg);
   });
 
@@ -358,7 +358,7 @@ test("a driver runtime that opens a lesson is reported", () => {
   assert.ok(rules(dir).includes("anatomy"));
 });
 
-test("a ranged `loopzero` dependency is reported — the framework package has no @getloopscale/loopzero- prefix", () => {
+test("a ranged `loopzero` dependency is reported — the framework package has no loopzero- prefix", () => {
   const dir = makeExample((files) => {
     const pkg = JSON.parse(files["package.json"]);
     pkg.dependencies = { loopzero: "^0.59.0" };
@@ -371,17 +371,39 @@ test("a ranged `loopzero` dependency is reported — the framework package has n
 test("a ranged `@getloopscale/ui` dependency is reported", () => {
   const dir = makeExample((files) => {
     const pkg = JSON.parse(files["package.json"]);
-    pkg.dependencies = { "@getloopscale/loopzero-sdk": "4.61.0", "@getloopscale/ui": "^0.35.4" };
+    pkg.dependencies = { "loopzero-sdk": "4.61.0", "@getloopscale/ui": "^0.35.4" };
     files["package.json"] = JSON.stringify(pkg);
   });
 
   assert.ok(rules(dir).includes("exact-pin"));
 });
 
+test("a ranged dependency on any unprefixed first-party package is reported", () => {
+  for (const name of ["create-loopzero", "loopclaw"]) {
+    const dir = makeExample((files) => {
+      const pkg = JSON.parse(files["package.json"]);
+      pkg.dependencies = { "loopzero-sdk": "4.61.0", [name]: "^0.1.0" };
+      files["package.json"] = JSON.stringify(pkg);
+    });
+
+    assert.ok(rules(dir).includes("exact-pin"), name);
+  }
+});
+
+test("a third-party name that merely contains loopzero may carry a range", () => {
+  const dir = makeExample((files) => {
+    const pkg = JSON.parse(files["package.json"]);
+    pkg.dependencies = { "loopzero-sdk": "4.61.0", "awesome-loopzero": "^1.0.0" };
+    files["package.json"] = JSON.stringify(pkg);
+  });
+
+  assert.ok(!rules(dir).includes("exact-pin"));
+});
+
 test("a third-party dependency may still carry a range", () => {
   const dir = makeExample((files) => {
     const pkg = JSON.parse(files["package.json"]);
-    pkg.dependencies = { "@getloopscale/loopzero-sdk": "4.61.0", react: "^19.0.0" };
+    pkg.dependencies = { "loopzero-sdk": "4.61.0", react: "^19.0.0" };
     files["package.json"] = JSON.stringify(pkg);
   });
 
@@ -519,7 +541,7 @@ test("a released prerelease still passes — beta and rc are versions a stranger
   for (const version of ["4.61.0-beta.1", "4.61.0-rc.2", "4.63.4-next.0", "4.61.0"]) {
     const dir = makeExample((files) => {
       const pkg = JSON.parse(files["package.json"]);
-      pkg.dependencies = { "@getloopscale/loopzero-sdk": version };
+      pkg.dependencies = { "loopzero-sdk": version };
       files["package.json"] = JSON.stringify(pkg);
     });
 
@@ -534,7 +556,7 @@ test("the snapshot shape is recognised whatever tag the dispatch chose", () => {
   for (const version of ["0.0.0-fix-20260901120000", "1.2.3-my.branch-20260902235959"]) {
     const dir = makeExample((files) => {
       const pkg = JSON.parse(files["package.json"]);
-      pkg.dependencies = { "@getloopscale/loopzero-sdk": version };
+      pkg.dependencies = { "loopzero-sdk": version };
       files["package.json"] = JSON.stringify(pkg);
     });
 
