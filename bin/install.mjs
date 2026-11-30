@@ -54,7 +54,7 @@ const unknown = argv.filter(
   (a) => a.startsWith("-") && !/^--(global|force|check|dry-run|copy|help|target=|skill=)/.test(a) && a !== "-h",
 );
 if (unknown.length > 0) {
-  console.error(`@getloopscale/loopzero-skills: unknown option(s): ${unknown.join(", ")}\n`);
+  console.error(`loopzero-skills: unknown option(s): ${unknown.join(", ")}\n`);
   usage();
   process.exit(2);
 }
@@ -72,14 +72,14 @@ function bundledSkills() {
 
 const available = bundledSkills();
 if (available.length === 0) {
-  console.error(`@getloopscale/loopzero-skills: no bundled skills found under ${skillsRoot}`);
+  console.error(`loopzero-skills: no bundled skills found under ${skillsRoot}`);
   process.exit(1);
 }
 
 const selected = options.skills.length > 0 ? options.skills : available;
 const missingSkill = selected.filter((name) => !available.includes(name));
 if (missingSkill.length > 0) {
-  console.error(`@getloopscale/loopzero-skills: no such skill: ${missingSkill.join(", ")}`);
+  console.error(`loopzero-skills: no such skill: ${missingSkill.join(", ")}`);
   console.error(`  bundled: ${available.join(", ")}`);
   process.exit(2);
 }
@@ -91,7 +91,7 @@ function resolveTargets() {
     const chosen = options.targets.map((id) => [id, targetById(id)]);
     const bad = chosen.filter(([, t]) => t === undefined).map(([id]) => id);
     if (bad.length > 0) {
-      console.error(`@getloopscale/loopzero-skills: no such target: ${bad.join(", ")}`);
+      console.error(`loopzero-skills: no such target: ${bad.join(", ")}`);
       console.error(`  known: ${TARGETS.map((t) => t.id).join(", ")}`);
       process.exit(2);
     }
@@ -156,7 +156,7 @@ if (options.check) {
     // Counted from the manifest, not from `plan`: `plan` is what an install WOULD do here, and
     // reporting it would state a number about this machine rather than about the install.
     const installed = readManifest(scopeRoot)?.entries.length ?? 0;
-    console.log(`@getloopscale/loopzero-skills: up to date — ${installed} skill installation(s) at v${version}.`);
+    console.log(`loopzero-skills: up to date — ${installed} skill installation(s) at v${version}.`);
     process.exit(0);
   }
   const reason = {
@@ -195,10 +195,10 @@ if (options.check) {
         && `${state.linked.length} linked skill(s) point at a dependency whose content changed at the same version: ${state.linked.join(", ")}`,
     ].filter(Boolean).join("; "),
   }[state.kind];
-  console.error(`@getloopscale/loopzero-skills: DRIFT — ${reason}.`);
+  console.error(`loopzero-skills: DRIFT — ${reason}.`);
   console.error("  An instruction file that is out of date is followed as diligently as a current");
   console.error("  one, which is why this is a failure and not a warning.");
-  console.error("  Fix: npx @getloopscale/loopzero-skills --force");
+  console.error("  Fix: npx loopzero-skills --force");
   process.exit(1);
 }
 
@@ -231,7 +231,7 @@ if (!options.dryRun) {
 // ── report ───────────────────────────────────────────────────────────────────────────────────
 
 const scope = options.global ? "personal" : "project";
-console.log(`\n@getloopscale/loopzero-skills v${version} — ${selected.length} skill(s), ${scope} scope${options.dryRun ? " (dry run)" : ""}`);
+console.log(`\nloopzero-skills v${version} — ${selected.length} skill(s), ${scope} scope${options.dryRun ? " (dry run)" : ""}`);
 
 for (const target of targets) {
   const rows = results.filter((r) => r.target.id === target.id);
@@ -252,16 +252,16 @@ if (fellBack) {
   console.log(`  for the agent; they just do not follow \`npm update\` — run \`--check\` in CI.`);
 } else if (!preferLink && !options.global && !options.dryRun) {
   console.log(`\n  Copied, not linked: this package is not a dependency of ${relative(resolve(projectRoot, ".."), projectRoot) || "this project"}.`);
-  console.log(`  Install it (\`npm i -D @getloopscale/loopzero-skills\`) and re-run to have the skills follow your lockfile.`);
+  console.log(`  Install it (\`npm i -D loopzero-skills\`) and re-run to have the skills follow your lockfile.`);
 }
 
 console.log("");
 
 function usage() {
-  console.log(`@getloopscale/loopzero-skills — install LoopZero agent skills for every AI coding tool you use
+  console.log(`loopzero-skills — install LoopZero agent skills for every AI coding tool you use
 
-  npx @getloopscale/loopzero-skills                 install every bundled skill into the detected tools
-  npx @getloopscale/loopzero-skills --check         fail if what is installed drifted from this version (CI)
+  npx loopzero-skills                 install every bundled skill into the detected tools
+  npx loopzero-skills --check         fail if what is installed drifted from this version (CI)
 
 Options
   --global            install for your user instead of this project

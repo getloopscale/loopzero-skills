@@ -36,9 +36,9 @@ the identity of the workflow *is* the credential.
 
 A trusted publisher is configured on a package's settings page, and that page does not exist until
 the package has been published at least once. npm documents no way around the circularity, so
-`v0.4.0` was published with a temporary granular token scoped to `@getloopscale`, which was revoked
-immediately afterwards — both the GitHub secret and the token itself, since deleting the secret does
-not revoke the credential.
+`v0.4.0` was published with a temporary granular token scoped to the npm scope the package then
+had, which was revoked immediately afterwards — both the GitHub secret and the token itself, since
+deleting the secret does not revoke the credential.
 
 Do not recreate it. Beyond being unnecessary now, npm is restricting bypass-2FA tokens: account
 changes from August 2026 and direct publishing from January 2027.

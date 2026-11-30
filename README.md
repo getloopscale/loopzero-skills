@@ -1,4 +1,11 @@
-# @getloopscale/loopzero-skills
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/getloopscale/loopzero-skills/main/assets/loopzero-logo-on-dark.svg">
+    <img src="https://raw.githubusercontent.com/getloopscale/loopzero-skills/main/assets/loopzero-logo-on-light.svg" alt="LoopZero" height="40">
+  </picture>
+</p>
+
+# loopzero-skills
 
 Agent skills for the LoopZero ecosystem, and the machinery that puts them where your AI coding tool
 will read them — Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Zed, Devin Desktop, on
@@ -7,10 +14,10 @@ Windows, macOS and Linux.
 ## Read this first: the corpus is empty
 
 `skills/` contains nothing. Commit `9c2e340` deleted all 32 hand-written skills, and the replacement
-is being built. **Running `npx @getloopscale/loopzero-skills` today installs zero skills.** The installer works; it
+is being built. **Running `npx loopzero-skills` today installs zero skills.** The installer works; it
 has nothing to install.
 
-`@getloopscale/loopzero-skills@0.9.2` is on npm and still carries the old corpus. Nothing here has been published
+`loopzero-skills@0.9.2` is on npm and still carries the old corpus. Nothing here has been published
 since, and nothing should be until the corpus returns — a release from this tree would ship an
 installer with an empty payload.
 
@@ -72,7 +79,7 @@ runs on `ubuntu-latest`, `macos-latest` and `windows-latest`.
 Unchanged, and accurate as described — it is the payload that is missing, not the mechanism.
 
 ```bash
-npx @getloopscale/loopzero-skills
+npx loopzero-skills
 ```
 
 Surveying the vendor documentation on 2026-08-20 produced one finding that shrinks the problem:
