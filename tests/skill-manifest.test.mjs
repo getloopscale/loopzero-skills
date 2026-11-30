@@ -15,7 +15,7 @@ function captureError(fn) {
 
 const VALID = {
   skill: "loopzero-sdk-memory",
-  teaches: ["@getloopscale/loopzero-sdk/memory"],
+  teaches: ["loopzero-sdk/memory"],
   concept: "Memory that persists across agent runs",
   triggers: ["memory", "remember across sessions"],
   lessons: [{ id: "create-agent-with-memory", explains: "Enabling memory when creating the agent" }],
@@ -51,7 +51,7 @@ test("rejects an empty notCovered, because the honest gap is the point", () => {
   assert.equal(error.field, "notCovered");
 });
 
-test("rejects a teaches entry that is not an export subpath of a @getloopscale package", () => {
+test("rejects a teaches entry that is not a package of the ecosystem", () => {
   const error = captureError(() => parseManifest({ ...VALID, teaches: ["lodash"] }, "p"));
   assert.ok(error instanceof ManifestError);
   assert.equal(error.field, "teaches");
@@ -76,8 +76,8 @@ test("rejects an evidence value that is not an array", () => {
 });
 
 test("accepts a bare package root in teaches, which the memory example relies on", () => {
-  const manifest = parseManifest({ ...VALID, teaches: ["@getloopscale/loopzero-sdk"] }, "p");
-  assert.deepEqual(manifest.teaches, ["@getloopscale/loopzero-sdk"]);
+  const manifest = parseManifest({ ...VALID, teaches: ["loopzero-sdk"] }, "p");
+  assert.deepEqual(manifest.teaches, ["loopzero-sdk"]);
 });
 
 test("defaults the neighbourhood fields to empty lists, so an example may declare neither", () => {
@@ -104,7 +104,9 @@ test("rejects a seeAlso entry that is not a skill name", () => {
 });
 
 test("rejects a requires entry that is not a skill name", () => {
-  const error = captureError(() => parseManifest({ ...VALID, requires: ["@getloopscale/loopzero-sdk"] }, "p"));
+  // A package subpath, not a bare package: without an npm scope, `loopzero-sdk` is shaped exactly like
+  // a skill name, and only the shape is checked here.
+  const error = captureError(() => parseManifest({ ...VALID, requires: ["loopzero-sdk/memory"] }, "p"));
   assert.ok(error instanceof ManifestError);
   assert.equal(error.field, "requires");
 });
@@ -116,13 +118,40 @@ test("rejects a skill that lists itself as its own neighbour", () => {
 });
 
 test("accepts the framework package, whose name has no suffix", () => {
-  const manifest = parseManifest({ ...VALID, teaches: ["@getloopscale/loopzero", "@getloopscale/loopzero-agents"] }, "p");
-  assert.deepEqual(manifest.teaches, ["@getloopscale/loopzero", "@getloopscale/loopzero-agents"]);
+  const manifest = parseManifest({ ...VALID, teaches: ["loopzero", "loopzero-agents"] }, "p");
+  assert.deepEqual(manifest.teaches, ["loopzero", "loopzero-agents"]);
+});
+
+test("accepts the unprefixed first-party names and the platform scope", () => {
+  const teaches = ["create-loopzero", "loopclaw", "@getloopscale/ui"];
+  const manifest = parseManifest({ ...VALID, teaches }, "p");
+  assert.deepEqual(manifest.teaches, teaches);
+});
+
+test("rejects a framework package under the scope it left, naming the unscoped name", () => {
+  // Every framework package used to be `@getloopscale/loopzero-*`. The platform keeps that scope,
+  // so a stale name still matches `@getloopscale/*` and would pass as a platform package.
+  for (const [entry, current] of [
+    ["@getloopscale/loopzero-sdk/memory", "loopzero-sdk/memory"],
+    ["@getloopscale/loopzero", "loopzero"],
+    ["@getloopscale/create-loopzero", "create-loopzero"],
+  ]) {
+    const error = captureError(() => parseManifest({ ...VALID, teaches: [entry] }, "p"));
+    assert.ok(error instanceof ManifestError);
+    assert.equal(error.field, "teaches");
+    assert.match(error.message, new RegExp(`published as "${current}"`));
+  }
+});
+
+test("rejects a name that only contains loopzero", () => {
+  const error = captureError(() => parseManifest({ ...VALID, teaches: ["awesome-loopzero"] }, "p"));
+  assert.ok(error instanceof ManifestError);
+  assert.equal(error.field, "teaches");
 });
 
 test("accepts a framework subpath", () => {
-  const manifest = parseManifest({ ...VALID, teaches: ["@getloopscale/loopzero/server/define"] }, "p");
-  assert.deepEqual(manifest.teaches, ["@getloopscale/loopzero/server/define"]);
+  const manifest = parseManifest({ ...VALID, teaches: ["loopzero/server/define"] }, "p");
+  assert.deepEqual(manifest.teaches, ["loopzero/server/define"]);
 });
 
 test("still rejects a package outside the ecosystem", () => {

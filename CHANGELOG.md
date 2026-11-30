@@ -63,7 +63,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Changed
 
-- The packages in this repository are published under the `@getloopscale` scope as `@getloopscale/loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
+- The package in this repository is published without an npm scope as `loopzero-skills`, starting again at `0.1.0`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
+- The example contract recognises the framework packages by their unscoped names: `teaches` and `exact-pin` cover `loopzero`, `create-loopzero`, `loopclaw`, every `loopzero-*` and the platform's `@getloopscale/*`. A `teaches` entry that still names a framework package under the old scope, such as `@getloopscale/loopzero-sdk/memory`, is rejected with the unscoped name to use instead.
 - **BREAKING: an example's category is now the LAYER it teaches**, from a closed vocabulary of
   `sdk`, `framework`, `ui`, `tui`, `di`, `plugins`, `gateways` — one axis per path level, layer
   above and domain below. `skill` and the package name carry the layer with them
@@ -93,14 +94,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong.
@@ -117,14 +119,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong.
@@ -176,14 +179,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong.
@@ -207,14 +211,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong.
@@ -225,7 +230,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   rather than a guarantee. (B-016)
 
 - Default imports, namespace imports and re-exports count as taught. Only braced named imports did,
-  so `import loopzero from "@getloopscale/loopzero-sdk"` in a skill would have been invisible to every gate built on
+  so `import loopzero from "loopzero-sdk"` in a skill would have been invisible to every gate built on
   that reader — the drift check, the resolution check and the taught-surface gate would each have
   reported green over a symbol nobody verified. Zero such imports exist today; the forms are read now
   so the day one appears is not the day nobody notices. (B-017)
@@ -278,14 +283,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong.
@@ -378,20 +384,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - The manifest schema is `2`. A manifest written by an older version is refused as `absent` rather
   than half-checked — its own contract has always been *"a bump means wipe and reinstall, never
   silently migrate"*, and treating a missing digest as "content unknown, skip the check" would have
-  made the gate weakest exactly on the installs that predate the fix. One `npx @getloopscale/loopzero-skills
+  made the gate weakest exactly on the installs that predate the fix. One `npx loopzero-skills
   --force` after upgrading. (B-002)
 
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong.
@@ -471,7 +478,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   7/7, because `npm install --no-save <pkg>` also installs `package.json`'s dependencies and all
   seven taught packages are devDependencies. Six arrived from the lockfile at versions that by
   construction cannot have moved — the exact gap the job exists to close, through a side door. One
-  of them, `@getloopscale/loopzero-sdk-tools`, was a published release behind while being counted as covered. The
+  of them, `loopzero-sdk-tools`, was a published release behind while being counted as covered. The
   number now compares against what the run resolved, not against what happens to be on disk. (B-010)
 
 - The comparison moved out of an inline `node -e` inside the workflow and into
@@ -492,24 +499,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   output, which no test asserts on deliberately, so 58.8% under-reports the real protection.
   `lib/manifest.mjs` survives only 13% of its mutants; `bin/install.mjs` survives 48%. (B-007)
 
-- The nightly drift job now installs **every** `@getloopscale` package the skills import at `@latest`,
-  not only `@getloopscale/loopzero-sdk`. Measured before the change: the skills teach **175 symbols across seven
+- The nightly drift job now installs **every** framework package the skills import at `@latest`,
+  not only `loopzero-sdk`. Measured before the change: the skills teach **175 symbols across seven
   packages**, and the job reached 137 of them (78%) at a currently published version — the other 38
   arrived from the lockfile, at versions that by construction cannot have moved. A removed export
-  in a gateway adapter or in `@getloopscale/loopzero-di` produced no signal here. The job also prints its own
+  in a gateway adapter or in `loopzero-di` produced no signal here. The job also prints its own
   coverage now (`taught-surface-coverage: 7/7`), so the same gap cannot return silently when a
   package is added to a skill and not to the install line. (B-004)
 
-- The drift gate now resolves the five `@getloopscale` specifiers it used to report as
-  `not checked (not installed here)`. `@getloopscale/loopzero-di`, `@getloopscale/loopzero-di-agent` and the Discord, Slack and
+- The drift gate now resolves the five framework specifiers it used to report as
+  `not checked (not installed here)`. `loopzero-di`, `loopzero-di-agent` and the Discord, Slack and
   Telegram gateway adapters are installed as devDependencies, so the 33 symbols four skills teach
   from them are compiled against the published declarations instead of being named as unverified.
   Measured: **68 imports resolved before, 103 after**. A new assertion turns the old stdout report
   into a gate that can fail — it carries the same anti-vacuity guard as its sibling, so a broken
-  extractor goes red instead of green. `dependencies` stays empty; `npx @getloopscale/loopzero-skills` is
+  extractor goes red instead of green. `dependencies` stays empty; `npx loopzero-skills` is
   unaffected. (B-005)
 
-- A resolution gate: every `import` in every skill is compiled against the installed `@getloopscale/loopzero-sdk`, so a symbol that never existed — or one imported from a subpath that does not export it — fails CI. The sibling drift gate matches names it was told about; this one asks the compiler. Specifiers it cannot check (`@getloopscale/loopzero-di`, `@getloopscale/loopzero-di-agent`, the gateway packages, which are not installed here) are named on every run rather than silently skipped.
+- A resolution gate: every `import` in every skill is compiled against the installed `loopzero-sdk`, so a symbol that never existed — or one imported from a subpath that does not export it — fails CI. The sibling drift gate matches names it was told about; this one asks the compiler. Specifiers it cannot check (`loopzero-di`, `loopzero-di-agent`, the gateway packages, which are not installed here) are named on every run rather than silently skipped.
 
 
 ### Changed
@@ -524,14 +531,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong.
@@ -566,7 +574,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   disagreed about the tree and only one of them was under test.
 
   `engines.pnpm` is the half that would have reached consumers: it is published metadata, and pnpm
-  validates it. A user running `pnpm dlx @getloopscale/loopzero-skills` on pnpm 9 would have been told this CLI
+  validates it. A user running `pnpm dlx loopzero-skills` on pnpm 9 would have been told this CLI
   needs a package manager it does not use. It never shipped — 0.4.1 is the published version and
   carries no `engines` at all — so this corrects it before anyone could hit it.
 
@@ -592,24 +600,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong.
 
-- `loopzero-workflows` taught `import { Workflow, fn, agentStep } from "@getloopscale/loopzero-sdk"`. The published SDK exports those from `@getloopscale/loopzero-sdk/workflow`, not the root, so an agent following the skill wrote an import that does not compile. Found by the new resolution gate on its first run, which is the argument for the gate.
+- `loopzero-workflows` taught `import { Workflow, fn, agentStep } from "loopzero-sdk"`. The published SDK exports those from `loopzero-sdk/workflow`, not the root, so an agent following the skill wrote an import that does not compile. Found by the new resolution gate on its first run, which is the argument for the gate.
 
 ### Added
 
-- A gate that RESOLVES every `@getloopscale` symbol the skills teach against the installed SDK, rather than matching known-bad names. The sibling pattern gate knows the twelve factories removed at v3.0 and cannot know the thirteenth; this one asks the compiler the same question a reader's editor asks. `typescript` and `@getloopscale/loopzero-sdk` are devDependencies, which never reach a consumer, so `npx @getloopscale/loopzero-skills` is unaffected.
-- A scheduled workflow that runs that gate against whatever `@getloopscale/loopzero-sdk` is CURRENTLY published and opens one issue when it fails. These skills used to live inside the SDK, so a pull request removing an export touched them in the same diff; that coupling is gone, and this is what replaces it. Measured at the move: the SDK's own drift gate went from 112 verified imports to 43, and the 69 that left were these.
+- A gate that RESOLVES every framework symbol the skills teach against the installed SDK, rather than matching known-bad names. The sibling pattern gate knows the twelve factories removed at v3.0 and cannot know the thirteenth; this one asks the compiler the same question a reader's editor asks. `typescript` and `loopzero-sdk` are devDependencies, which never reach a consumer, so `npx loopzero-skills` is unaffected.
+- A scheduled workflow that runs that gate against whatever `loopzero-sdk` is CURRENTLY published and opens one issue when it fails. These skills used to live inside the SDK, so a pull request removing an export touched them in the same diff; that coupling is gone, and this is what replaces it. Measured at the move: the SDK's own drift gate went from 112 verified imports to 43, and the 69 that left were these.
 
 ### Added
 
@@ -637,7 +646,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Changed
 
-- BREAKING: the package is now `@getloopscale/loopzero-skills` and its command is `npx @getloopscale/loopzero-skills`. It holds every skill in the LoopZero ecosystem rather than one, and installs into every AI coding tool rather than Claude Code alone. The previous name published four versions and nineteen weekly downloads; no migration path is provided because there is effectively nothing to migrate.
+- BREAKING: the package is now `loopzero-skills` and its command is `npx loopzero-skills`. It holds every skill in the LoopZero ecosystem rather than one, and installs into every AI coding tool rather than Claude Code alone. The previous name published four versions and nineteen weekly downloads; no migration path is provided because there is effectively nothing to migrate.
 
 ### Added
 
@@ -649,14 +658,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong.
@@ -675,23 +685,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ## [0.3.0]
 
 ### Added
-- Full public-surface coverage: references/ expanded from 14 to **30 modules** — every @getloopscale/loopzero-sdk subpath now has a per-module snippet (models, subagents/a2a, retry, task-store, sandbox, compaction, messages, auth, sanitize, skills, path-safety, concurrency, persistence, client, filesystem, project added). Authored against the shipped .d.ts and synced from the SDK scaffold (drift-gated on both sides).
+- Full public-surface coverage: references/ expanded from 14 to **30 modules** — every loopzero-sdk subpath now has a per-module snippet (models, subagents/a2a, retry, task-store, sandbox, compaction, messages, auth, sanitize, skills, path-safety, concurrency, persistence, client, filesystem, project added). Authored against the shipped .d.ts and synced from the SDK scaffold (drift-gated on both sides).
 
 ## [0.2.0]
 
 ### Added
-- Per-module reference snippets under `skills/loopzero-sdk/references/` (agent-core, tools, streaming, memory, cron, errors, workflows, eval, subscriptions, budget, config, plus optional di / di-agent / gateways). SKILL.md stays a concise overview and links each reference so it loads on demand. Generated from the `@getloopscale/loopzero-sdk` scaffold via `node scripts/sync-references.mjs` — one source of truth, drift-gated by the SDK's CI (not a second hand-maintained copy).
+- Per-module reference snippets under `skills/loopzero-sdk/references/` (agent-core, tools, streaming, memory, cron, errors, workflows, eval, subscriptions, budget, config, plus optional di / di-agent / gateways). SKILL.md stays a concise overview and links each reference so it loads on demand. Generated from the `loopzero-sdk` scaffold via `node scripts/sync-references.mjs` — one source of truth, drift-gated by the SDK's CI (not a second hand-maintained copy).
 
 ### Fixed
 
-- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  same missing-scope hole as `exact-pin`, in the field where a `framework` example declares the one
-  package it teaches most — `"teaches": ["loopzero"]` was rejected as "not a @getloopscale export subpath".
+- `teaches` now accepts `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  same missing-prefix hole as `exact-pin`, in the field where a `framework` example declares the one
+  package it teaches most: `"teaches": ["loopzero"]` was rejected as not an export subpath of a
+  `loopzero-*` package.
 - `driver-drift` also runs for `framework` examples, which were skipping it along with `anatomy`.
   An app needs no `cli-runtime.ts` and does need `fake-provider.ts`, so what each category must
   carry is now declared rather than inferred from the category being skipped wholesale.
-- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `@getloopscale/loopzero-*`. The
-  framework package carries no scope, so the prefix test missed it — an example could have declared
+- `exact-pin` now covers `loopzero`, `create-loopzero` and `@getloopscale/*`, not only `loopzero-*`. The
+  framework package's name has no `loopzero-` prefix, so the prefix test missed it — an example could have declared
   `"loopzero": "^0.59.0"` and passed the check, which is the floating range the rule exists to
   refuse, on the dependency a framework example leans on hardest. Found while scoping the first
   `framework/*` example, before one existed to be wrong. (0.1.1)
@@ -700,6 +711,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ## [0.1.0]
 
 ### Added
-- Initial release. The `loopzero-sdk` authoring skill for `@getloopscale/loopzero-sdk`, authored against the shipped type declarations (Agent.create/prompt, Tool.create with Zod, streaming SDKMessage events, run.wait/cancel, MCP servers, subagents, cron, memory/context/skills, resource disposal, LoopZeroAgentError hierarchy, and anti-patterns).
-- npx installer (`@getloopscale/loopzero-skill`): `npx @getloopscale/loopzero-skill` copies the skill into `~/.claude/skills` (personal, all projects); `--project` targets `./.claude/skills`; `--force` overwrites.
+- Initial release. The `loopzero-sdk` authoring skill for `loopzero-sdk`, authored against the shipped type declarations (Agent.create/prompt, Tool.create with Zod, streaming SDKMessage events, run.wait/cancel, MCP servers, subagents, cron, memory/context/skills, resource disposal, LoopZeroAgentError hierarchy, and anti-patterns).
+- npx installer (`loopzero-skill`): `npx loopzero-skill` copies the skill into `~/.claude/skills` (personal, all projects); `--project` targets `./.claude/skills`; `--force` overwrites.
 - Also distributable as a native Claude Code plugin via the `loopzero` marketplace (`/plugin marketplace add getloopscale/loopzero-skill` + `/plugin install loopzero-sdk@getloopscale`).

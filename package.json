@@ -1,5 +1,5 @@
 {
-  "name": "@getloopscale/loopzero-skills",
+  "name": "loopzero-skills",
   "version": "0.1.0",
   "description": "Installs the LoopZero ecosystem agent skills into every AI coding tool you use — Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Zed, Devin Desktop — on Windows, macOS and Linux. Zero dependencies; links where that follows your lockfile, copies where it cannot.",
   "type": "module",
@@ -46,13 +46,13 @@
     "prepublishOnly": "npm test"
   },
   "devDependencies": {
-    "@getloopscale/loopzero-di": "^0.1.0",
-    "@getloopscale/loopzero-di-agent": "^0.1.0",
-    "@getloopscale/loopzero-gateway-discord": "^0.1.0",
-    "@getloopscale/loopzero-gateway-slack": "^0.1.0",
-    "@getloopscale/loopzero-gateway-telegram": "^0.1.0",
-    "@getloopscale/loopzero-sdk": "^0.1.0",
-    "@getloopscale/loopzero-sdk-tools": "^0.1.0",
+    "loopzero-di": "^0.1.0",
+    "loopzero-di-agent": "^0.1.0",
+    "loopzero-gateway-discord": "^0.1.0",
+    "loopzero-gateway-slack": "^0.1.0",
+    "loopzero-gateway-telegram": "^0.1.0",
+    "loopzero-sdk": "^0.1.0",
+    "loopzero-sdk-tools": "^0.1.0",
     "typescript": "^5.9.3"
   },
   "engines": {
