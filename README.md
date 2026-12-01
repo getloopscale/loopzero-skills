@@ -1,15 +1,33 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/getloopscale/loopzero-skills/main/assets/loopzero-logo-on-dark.svg">
-    <img src="https://raw.githubusercontent.com/getloopscale/loopzero-skills/main/assets/loopzero-logo-on-light.svg" alt="LoopZero" height="40">
-  </picture>
+  <img src="https://raw.githubusercontent.com/getloopscale/loopzero-skills/main/assets/loopzero-skills-header.png" alt="LoopZero Skills, skills where your coding agent reads them. Claude Code, Codex, Gemini CLI, Copilot, Zed and Devin." width="100%">
 </p>
 
-# loopzero-skills
+<h1 align="center">Skills where your coding agent reads them.</h1>
 
-Agent skills for the LoopZero ecosystem, and the machinery that puts them where your AI coding tool
-will read them — Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Zed, Devin Desktop, on
-Windows, macOS and Linux.
+<p align="center">
+  Agent skills for LoopZero, and the installer that puts them where your AI coding tool will read them:<br>
+  Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Zed and Devin Desktop, on Windows, macOS and Linux.
+</p>
+
+<p align="center">
+  <a href="#read-this-first-the-corpus-is-empty"><strong>Read this first</strong></a> ·
+  <a href="#what-works-today-the-example-contract"><strong>What works today</strong></a> ·
+  <a href="#the-installer"><strong>The installer</strong></a>
+</p>
+
+<p align="center">
+  <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-C4E34F?style=flat-square&labelColor=111415"></a>
+  <a href="#read-this-first-the-corpus-is-empty"><img alt="Status" src="https://img.shields.io/badge/status-beta-C4E34F?style=flat-square&labelColor=111415"></a>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><strong>6</strong><br>coding tools</td>
+    <td align="center"><strong>3</strong><br>operating systems</td>
+    <td align="center"><strong>0</strong><br>skills in the corpus today</td>
+    <td align="center"><strong>Apache-2.0</strong><br>open source</td>
+  </tr>
+</table>
 
 ## Read this first: the corpus is empty
 
