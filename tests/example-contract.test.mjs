@@ -534,7 +534,7 @@ test("a changesets snapshot pin is reported — it is a throwaway version, not a
 });
 
 test("a released prerelease still passes — beta and rc are versions a stranger can install", () => {
-  // The counter-proof, and the line this fix deliberately does not cross. `EXAMPLE-CONTRACT.md`
+  // The counter-proof, and the line this fix deliberately does not cross. `loopzero-examples/CONTRIBUTING.md`
   // lists `4.61.0-beta.1` as valid, and refusing every prerelease would refuse a published beta an
   // example may be pinned to on purpose during a migration. What is refused is the SHAPE a
   // changesets snapshot has and nothing else does: a trailing 14-digit UTC timestamp.

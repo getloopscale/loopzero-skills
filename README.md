@@ -80,7 +80,7 @@ them in one run rather than stopping at the first, and it exits non-zero when a 
 example at all, because silence over an empty set is the worst output a checker can give.
 
 The rules are documented, each under the name the failure message prints, in
-[`loopzero-examples/EXAMPLE-CONTRACT.md`](https://github.com/getloopscale/loopzero-examples/blob/workspace/EXAMPLE-CONTRACT.md).
+[`loopzero-examples/CONTRIBUTING.md`](https://github.com/getloopscale/loopzero-examples/blob/workspace/CONTRIBUTING.md).
 
 | Module | Responsibility |
 | --- | --- |
