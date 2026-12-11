@@ -90,7 +90,8 @@ The rules are documented, each under the name the failure message prints, in
 | `bin/check-example.mjs` | walk a tree, report per example, exit non-zero on any violation |
 
 `npm test` runs 44 tests over those four files with `node --test` and no test framework. The suite
-runs on `ubuntu-latest`, `macos-latest` and `windows-latest`.
+runs on `ubuntu-latest` and `windows-latest` for every change, and on `macos-latest` too once a
+week.
 
 ## The installer
 
