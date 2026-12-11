@@ -30,14 +30,13 @@ on:
   # "a preview nobody needed was not produced".
   #
   # THE COST, stated rather than discovered: a Dependabot pull request also targets `workspace`, so
-  # it no longer previews before merge. The `push` trigger below still previews the moment it lands,
-  # which is a few minutes later and the same packages.
+  # it no longer previews before merge. The `push` trigger below previews it once it is promoted
+  # to `develop`.
   pull_request:
     branches: [develop, main]
-  # Work is born on `workspace` and only meets a pull request at promotion time, so a fix would
-  # otherwise sit here with no preview during the window it is most worth iterating on.
+  # Nothing runs on `workspace`: a preview is cut from `develop`, after each promotion.
   push:
-    branches: [workspace]
+    branches: [develop]
 
 permissions: {}
 
