@@ -20,23 +20,10 @@ name: Preview releases
 # getloopscale/shared-workflows/.github/workflows/preview.yml.
 
 on:
-  # Filtered by BASE branch, and that is the only lever there is: `pull_request` has no head-branch
-  # filter, and a job-level `if:` cannot help — GitHub decides whether a run needs approval BEFORE
-  # any job is evaluated, so the run is created, held, and expires regardless.
-  #
-  # A back-merge is `main -> workspace`, so excluding `workspace` as a base removes exactly the
-  # pull requests that expire. It is opened by `github-actions[bot]`, whose runs GitHub holds for
-  # manual approval; nobody approves them, and each lands in the checks list as a failure meaning
-  # "a preview nobody needed was not produced".
-  #
-  # THE COST, stated rather than discovered: a Dependabot pull request also targets `workspace`, so
-  # it no longer previews before merge. The `push` trigger below previews it once it is promoted
-  # to `develop`.
-  pull_request:
-    branches: [develop, main]
-  # Nothing runs on `workspace`: a preview is cut from `develop`, after each promotion.
-  push:
-    branches: [develop]
+  # Manual only (2026-12-11). A preview is worth its minutes when a change has to be tried
+  # from another repository before a release; on every promotion it was not, and the
+  # pkg-pr-new app it needs is not installed on the organization. Install it, then run this.
+  workflow_dispatch:
 
 permissions: {}
 

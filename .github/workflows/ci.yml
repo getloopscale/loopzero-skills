@@ -5,7 +5,7 @@ on:
   # on `main` reports on code that was merged before anyone could see the result. The three-platform
   # matrix below is worth nothing if it first executes after the decision to merge.
   push:
-    branches: [develop, main]
+    branches: [develop]
   pull_request:
     branches: [develop, main]
 
