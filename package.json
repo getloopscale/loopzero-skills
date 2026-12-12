@@ -43,9 +43,11 @@
     "test": "node --test",
     "test:coverage": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
-    "prepublishOnly": "npm test"
+    "prepublishOnly": "npm test",
+    "version-packages": "changeset version && node scripts/release-changelog.mjs CHANGELOG.md package.json"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.31.1",
     "loopzero-di": "^0.1.0",
     "loopzero-di-agent": "^0.1.0",
     "loopzero-gateway-discord": "^0.1.0",
