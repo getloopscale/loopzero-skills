@@ -44,7 +44,7 @@
     "test:coverage": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "prepublishOnly": "npm test",
-    "version-packages": "changeset version && node scripts/release-changelog.mjs CHANGELOG.md package.json"
+    "version-packages": "changeset version && node scripts/release-changelog.mjs CHANGELOG.md package.json && node scripts/sync-plugin-version.mjs .claude-plugin/plugin.json package.json"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1",

@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
+- **The Claude Code plugin names the npm version.** `.claude-plugin/plugin.json` said 0.9.2, a number
+  carried over from before the rename, while the package that ships it is 0.1.0. `npm run
+  version-packages` now copies the package version into the plugin manifest, and a test refuses the
+  two when they differ.
+
 - **`exact-pin` refuses a changesets snapshot pin (#24).** The rule accepted any prerelease suffix,
   which was harmless until `getloopscale/loopzero-sdk#484` gave the SDK a snapshot release path. A
   snapshot exists to verify a fix from the registry before a release cut, under a dist-tag that is

@@ -1,6 +1,6 @@
 {
   "name": "loopzero-sdk",
-  "version": "0.9.2",
+  "version": "0.1.0",
   "description": "Agent skills for the LoopZero ecosystem, installed into every AI coding tool you use. The corpus is being regenerated from runnable examples, so this plugin currently ships no skills; see the repository README for the state and the design.",
   "author": {
     "name": "getloopscale",
