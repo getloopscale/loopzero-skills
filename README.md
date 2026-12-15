@@ -31,13 +31,9 @@
 
 ## Read this first: the corpus is empty
 
-`skills/` contains nothing. Commit `9c2e340` deleted all 32 hand-written skills, and the replacement
-is being built. **Running `npx loopzero-skills` today installs zero skills.** The installer works; it
-has nothing to install.
-
-`loopzero-skills@0.9.2` is on npm and still carries the old corpus. Nothing here has been published
-since, and nothing should be until the corpus returns — a release from this tree would ship an
-installer with an empty payload.
+`skills/` contains nothing. Commit `9c2e340` deleted all 32 hand-written skills, and no replacement
+exists yet. **Running `npx loopzero-skills` today installs zero skills.** The installer works; it has
+nothing to install. That includes `loopzero-skills@0.1.1`, the version on npm.
 
 ## Why the corpus was deleted rather than fixed
 
@@ -46,22 +42,10 @@ code. Two cases are on record in `CHANGELOG.md`: one skill taught `await using`,
 in a package declaring `>=22.12.0`; another imported `zod` without naming the major, in a package
 depending on `zod@^4`. Both examples read well. Neither worked.
 
-The replacement generates skills instead of writing them, and splits the work by what each part can
-actually prove:
-
-| Part | Produces | Why that part |
-| --- | --- | --- |
-| [`loopzero-examples`](https://github.com/getloopscale/loopzero-examples) and its CI | the example code, verbatim | it is the only thing that executes it |
-| the `.d.ts` of the pinned package version | the public API surface | it is what you publish |
-| an LLM | the prose: what, when, why, pitfalls | it is where types and tests are silent |
-
-No line of code and no API signature in a generated skill is written by a model. Code is copied
-byte-for-byte out of an example that CI ran, comments included — an example's doc comments record
-what a signature cannot, and paraphrasing them would lose the only content no model could reproduce.
-
-The full design is in
-[`docs/superpowers/specs/2026-08-28-loopzero-skills-redesign-design.md`](docs/superpowers/specs/2026-08-28-loopzero-skills-redesign-design.md).
-It lands in three plans: the example contract (done), the generator, then distribution and release.
+The plan was to generate skills from a repository of runnable examples, copying code only from an
+example that CI had run. That repository is now archived, so the corpus has no source, and a new one
+has not been chosen. The rule for whatever replaces it stays: no line of code and no API signature in
+a skill is written by a model.
 
 ## What works today: the example contract
 
@@ -70,17 +54,16 @@ would turn extraction into a pile of special cases, and every special case is a 
 wrong thing quietly.
 
 ```bash
-npx loopzero-check-example ../loopzero-examples
+npx loopzero-check-example path/to/examples
 ```
 
 It treats any directory holding a `skill.json` as an example and reports every way that example
-departs from the contract — 15 named rules covering required files, exact dependency pins, strict
+departs from the contract: 15 named rules covering required files, exact dependency pins, strict
 TypeScript, the manifest schema, and both directions of the lesson cross-check. It reports all of
 them in one run rather than stopping at the first, and it exits non-zero when a tree contains no
 example at all, because silence over an empty set is the worst output a checker can give.
 
-The rules are documented, each under the name the failure message prints, in
-[`loopzero-examples/CONTRIBUTING.md`](https://github.com/getloopscale/loopzero-examples/blob/workspace/CONTRIBUTING.md).
+The rules live in `lib/example-contract.mjs`, under the names the failure message prints.
 
 | Module | Responsibility |
 | --- | --- |
@@ -138,8 +121,8 @@ Re-running is a no-op. `.loopzero-skills.json` records what landed, from which v
 
 **All of this is slated for removal.** The redesign derives what to install from your lockfile and
 always copies, which deletes the link/copy decision, the manifest and `--check` together: divergence
-stops being policed because it stops being possible. That is the third plan; until it lands, the
-mechanism above is what the published package does.
+stops being policed because it stops being possible. Until that lands, the mechanism
+above is what the published package does.
 
 ## What the suite does not cover
 

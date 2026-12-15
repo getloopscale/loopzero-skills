@@ -67,7 +67,7 @@ jobs:
           # dirties the repository it is testing would fail the cleanliness check below for its
           # own reason rather than the code's.
           cd "$scratch"
-          # skills/ is empty while the corpus is regenerated from loopzero-examples, so this job
+          # skills/ is empty until the corpus has a new source, so this job
           # cannot assert that a skill landed. It asserts the property that matters more while
           # that is true: "installed" over zero skills is the worst output the installer could
           # give, because the agent simply finds no skill and nothing says why. Restore the
