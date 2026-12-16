@@ -205,7 +205,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Security
 
-## [0.9.2] - 2026-08-28
+The sections below use the numbering from before this package was published as `loopzero-skills`.
+Its own versions started again at 0.1.0.
+
+## Earlier numbering, 0.9.2 - 2026-08-28
 
 ### Changed
 
@@ -290,7 +293,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   Each form after the first arrived as its own review finding, and the sixth would have been another
   copy of the same six lines. (B-017)
 
-## [0.9.1] - 2026-08-28
+## Earlier numbering, 0.9.1 - 2026-08-28
 
 ### Fixed
 
@@ -321,7 +324,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   five string literals killed incidentally. The denominator is stated because a score can also move
   by narrowing what is measured, and from the number alone the two are indistinguishable. (B-011)
 
-## [0.9.0] - 2026-08-28
+## Earlier numbering, 0.9.0 - 2026-08-28
 
 ### Added
 
@@ -333,7 +336,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   `scripts/plan-fingerprint.mjs` generates and checks it. `RELEASING.md` states what the mechanism
   does **not** prove: that the plan existed before the work. (B-009)
 
-## [0.8.0] - 2026-08-28
+## Earlier numbering, 0.8.0 - 2026-08-28
 
 ### Added
 
@@ -365,7 +368,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   in-memory host, and the map from each installed package's declared subpaths to its built
   declarations. Two copies would have drifted apart exactly as the two import extractors did. (B-003)
 
-## [0.7.0] - 2026-08-27
+## Earlier numbering, 0.7.0 - 2026-08-27
 
 ### Changed
 
@@ -448,7 +451,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   wrong the moment one package name is a prefix of another and their versions differ. Found by
   SonarQube on the release PR. (B-010)
 
-## [0.6.0] - 2026-08-27
+## Earlier numbering, 0.6.0 - 2026-08-27
 
 ### Added
 
@@ -498,7 +501,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   two under `tests/`. Measured before the change: it agreed with the shared extractor today
   (29 specifiers either way), so the divergence was latent rather than active. (B-010)
 
-## [0.5.0] - 2026-08-27
+## Earlier numbering, 0.5.0 - 2026-08-27
 
 ### Added
 
@@ -607,7 +610,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   a failure was seen against instead of saying only that the SDK moved.
 
 
-## [0.4.2] - 2026-08-20
+## Earlier numbering, 0.4.2 - 2026-08-20
 
 ### Fixed
 
@@ -647,13 +650,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   performs the publish is pinned to an exact version rather than `@latest` (#4)
 - Checkouts no longer leave the job token in `.git/config`; nothing here pushes with git (#4)
 
-## [0.4.1] - 2026-08-20
+## Earlier numbering, 0.4.1 - 2026-08-20
 
 ### Changed
 
 - `RELEASING.md` described a setup that has since been done. It told the reader to create an npm token and wire it as a secret; publishing now authenticates over OIDC trusted publishing, so there is no token, no secret, and nothing to rotate. A runbook whose first instruction is a step you must NOT take is worse than no runbook. The bootstrap history is kept, collapsed, with why that path is closed.
 
-## [0.4.0] - 2026-08-20
+## Earlier numbering, 0.4.0 - 2026-08-20
 
 ### Changed
 
@@ -693,12 +696,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - **The Apache-2.0 license text was replaced with the official one.** The text shipped until now had paragraph 4(d) truncated, dropping "reasonable and customary use" from the NOTICE clause. A modified body under the `Apache-2.0` SPDX identifier is effectively a custom license, and every consumer had to reason about the difference. (getloopscale/loopzero#316)
 
-## [0.3.0]
+## Earlier numbering, 0.3.0
 
 ### Added
 - Full public-surface coverage: references/ expanded from 14 to **30 modules** — every loopzero-sdk subpath now has a per-module snippet (models, subagents/a2a, retry, task-store, sandbox, compaction, messages, auth, sanitize, skills, path-safety, concurrency, persistence, client, filesystem, project added). Authored against the shipped .d.ts and synced from the SDK scaffold (drift-gated on both sides).
 
-## [0.2.0]
+## Earlier numbering, 0.2.0
 
 ### Added
 - Per-module reference snippets under `skills/loopzero-sdk/references/` (agent-core, tools, streaming, memory, cron, errors, workflows, eval, subscriptions, budget, config, plus optional di / di-agent / gateways). SKILL.md stays a concise overview and links each reference so it loads on demand. Generated from the `loopzero-sdk` scaffold via `node scripts/sync-references.mjs` — one source of truth, drift-gated by the SDK's CI (not a second hand-maintained copy).
@@ -719,7 +722,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   `framework/*` example, before one existed to be wrong. (0.1.1)
 - Tool example used the wrong spec field `execute` — the canonical `Tool.create` field is `handler` (returns a string, or a typed value with `outputSchema`).
 
-## [0.1.0]
+## Earlier numbering, 0.1.0
 
 ### Added
 - Initial release. The `loopzero-sdk` authoring skill for `loopzero-sdk`, authored against the shipped type declarations (Agent.create/prompt, Tool.create with Zod, streaming SDKMessage events, run.wait/cancel, MCP servers, subagents, cron, memory/context/skills, resource disposal, LoopZeroAgentError hierarchy, and anti-patterns).
