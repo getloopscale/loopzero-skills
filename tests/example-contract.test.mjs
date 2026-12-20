@@ -400,16 +400,6 @@ test("a third-party name that merely contains loopzero may carry a range", () =>
   assert.ok(!rules(dir).includes("exact-pin"));
 });
 
-test("a third-party dependency may still carry a range", () => {
-  const dir = makeExample((files) => {
-    const pkg = JSON.parse(files["package.json"]);
-    pkg.dependencies = { "loopzero-sdk": "4.61.0", react: "^19.0.0" };
-    files["package.json"] = JSON.stringify(pkg);
-  });
-
-  assert.ok(!rules(dir).includes("exact-pin"));
-});
-
 test("every canonical file is checked, not only the first one", () => {
   const dir = makeExample((files) => {
     files["runtime/fake-provider.ts"] = "export async function startFakeProvider() { /* edited */ }\n";

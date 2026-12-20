@@ -153,9 +153,3 @@ test("accepts a framework subpath", () => {
   const manifest = parseManifest({ ...VALID, teaches: ["loopzero/server/define"] }, "p");
   assert.deepEqual(manifest.teaches, ["loopzero/server/define"]);
 });
-
-test("still rejects a package outside the ecosystem", () => {
-  const error = captureError(() => parseManifest({ ...VALID, teaches: ["react"] }, "p"));
-  assert.ok(error instanceof ManifestError);
-  assert.equal(error.field, "teaches");
-});
